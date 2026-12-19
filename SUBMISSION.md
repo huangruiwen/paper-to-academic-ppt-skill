@@ -16,4 +16,4 @@ Skill 文件：`SKILL.md`。将其作为 `paper-to-academic-ppt` Skill 加载，
 
 ## 提交记录与公开链接
 
-本机通过 Playground CLI 下载题目并确认账号已认证。此提交包不含账号凭证或 API Key。未提供 GitHub 公开仓库地址，因此没有填写虚构链接；需要按题面取得公开仓库后更新 `GITHUB_URL.txt`。
+本机通过 Playground CLI 下载题目并确认账号已认证。此提交包不含账号凭证或 API Key。GitHub 公开作品：[https://github.com/huangruiwen/paper-to-academic-ppt-skill](https://github.com/huangruiwen/paper-to-academic-ppt-skill)。作品已发布在公开仓库，GITHUB_URL.txt 第一行是仓库地址，第二行指向本次 Skill 文件。
