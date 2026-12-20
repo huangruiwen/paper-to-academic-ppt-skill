@@ -16,6 +16,14 @@ Build a talk from the supplied research material. The contribution is a traceabl
 3. Record input filenames, byte sizes, hashes when available, tool names/versions actually observed, and the provided template identity in a manifest under `/app/work`. Do not claim a version or hash you could not inspect.
 4. Inventory the template's master, layouts, placeholders, theme, dimensions, fonts, and footer rules. When a starting deck is required, make a working copy of it and edit that deck in place. Use its existing layouts and masters; do not silently replace the template with a generic theme. If no editable template is supplied, report that constraint and produce only the best-supported partial deliverable allowed by the task.
 
+## Frozen task contract
+
+Before planning slides, write `/app/work/task-constraints.md` from the actual `case.json`, `material.json`, `artifacts/slide-workorder.json`, `task.md`, and supplied files. Record the requested mode (create, edit, or adapt), audience, duration, exact slide count, required sections, source-preservation rules, uncertainty rules, required notes, and required outputs. Quote exact values and file paths from the inputs. Treat the work order and output contract as case-specific authority; never import values from the public synthetic example or from another case.
+
+For edit/adapt mode, use the provided starting deck as the working source and preserve its existing slide content unless the work order authorizes a change. For every new or edited slide, record the source slide, master, layout, and placeholders used. Keep the supplied master and theme, dimensions, slide numbering, footer, and required attribution. Do not rebuild the deck in a generic theme to make editing easier. If the requested count conflicts with available layouts or source coverage, preserve the source evidence and report the conflict instead of silently changing the count.
+
+Budget the talk against the exact duration in the work order. Add one row per slide to `/app/work/timing-plan.csv` with slide number, purpose, planned seconds, and transition. The total must equal the requested duration (or be within an explicitly stated tolerance); keep title, transition, and closing time in the sum. Add useful speaker notes to every content slide and keep the visible slide text concise. Do not claim a timing check unless the timing plan and notes were actually reviewed.
+
 ## Evidence-first workflow
 
 ### A. Build a source ledger
@@ -39,7 +47,7 @@ Write `/app/work/slide-plan.md` before editing the deck. Organize a question →
 
 ### C. Map claims to evidence and edit the supplied template
 
-Create `/app/work/slide-evidence.csv` with one row per slide and at least these columns: slide_number, slide_title, slide_claim, source_file, source_location, figure_table_equation, evidence_kind, values_and_units, caveat, confidence. Use a separate row for each distinct source. Every factual slide claim and each displayed quantitative value must resolve to this ledger. A source-free framing slide must be marked as framing, not as a paper result.
+Create `/app/work/slide-evidence.csv` with one row per slide and at least these columns: slide_number, slide_title, slide_claim, source_file, source_location, figure_table_equation, evidence_kind, values_and_units, caveat, confidence. Use a separate row for each distinct source. Every factual slide claim and each displayed quantitative value must resolve to this ledger. A source-free framing slide must be marked as framing, not as a paper result. Keep source labels, figure/table identifiers, units, conditions, and uncertainty visible or traceable on the slide and in the map. A value taken from a chart must be marked as visually estimated unless the source supplies the exact value.
 
 Edit the actual starting deck/template using the installed tools listed in `resources.yaml`. Preserve its master and theme; use available placeholders/layouts; keep page number, footer and required attribution. Keep text brief enough to read at presentation size. Never solve overflow by shrinking text below the template's legible hierarchy. Split or simplify the claim while keeping its evidence, or mark a template constraint as unresolved. Add speaker notes to every content slide: explain what to say, why this evidence supports the claim, a useful transition, and one caveat or likely question. Notes should add spoken context rather than repeat the visible bullets.
 
@@ -47,7 +55,7 @@ Prefer embedding original paper figures with their original labels/captions wher
 
 ### D. Validate and render
 
-Use the provided office renderer and actual target software/version if available. Save the editable deck and genuine PDF plus per-slide PNG previews under `/app/output`. Open/render the produced file and inspect every page, checking for missing fonts, clipping, overlaps, cropped figures, unreadably small type, broken glyphs, accidental master/theme changes, and blank pages. If visual inspection or target software was unavailable, say so in status and do not claim it passed. Record actual renderer/version, fonts observed, source/template identity, and each correction in `/app/output/render-and-change-log.md`.
+Use the provided office renderer and actual target software/version if available. Save the editable deck as `/app/output/presentation.pptx`, a genuine PDF export as `/app/output/presentation.pdf`, and per-slide PNG previews under `/app/output/previews/` when the supplied environment supports those formats. Also deliver `/app/output/presentation-plan.md`, `/app/output/slide-evidence.csv`, `/app/output/timing-plan.csv`, and `/app/output/render-and-change-log.md`. Open/render the produced file and inspect every page, checking for missing fonts, clipping, overlaps, cropped figures, unreadably small type, broken glyphs, accidental master/theme changes, and blank pages. Compare each rendered slide to its intended layout and confirm the required starting deck/master remains in use. If visual inspection or target software was unavailable, say so in status and do not claim it passed. Record actual renderer/version, fonts observed, source/template identity, and each correction in `/app/output/render-and-change-log.md`.
 
 Reconcile the deck against the evidence CSV: slide numbers and figure/table identifiers must match the paper; numeric values and units must match the source; all required narrative sections and notes must be present. Record unresolved extraction, template, or rendering issues explicitly.
 
@@ -59,7 +67,7 @@ Work only in `/app/work` for intermediate files and place final case artifacts i
 - Genuine exported PDF and PNG previews when the environment supports rendering.
 - `slide-evidence.csv` with page-level source locations.
 - `render-and-change-log.md` with versions, template/fonts, actual render checks, and edits.
-- `result.json`, formed by preserving every original field under `/input/case.json`'s `output_contract` and adding `case_id`, the primary result, artifact paths, source/evidence locations, status, uncertainty, and change record. Do not replace required contract keys. If a required key's semantics are unclear, preserve its value and explain the uncertainty in an appropriate free-text field rather than dropping it.
+- `result.json`, preserving the original case identifier and every required root field from the case's output contract. For this interface, populate `case_id`, `status`, `editable_source`, `export_artifact`, `content_map`, `compliance_checks`, and `exceptions`; include artifact paths, source/evidence locations, uncertainty, and change records in those fields or additional fields. Do not replace required contract keys. If a required key's semantics are unclear, preserve its name and explain the uncertainty in an appropriate free-text field rather than dropping it.
 
 Use `status: "complete"` only when the required editable artifact, evidence map, notes, and render checks were actually completed. Otherwise use the most accurate partial/blocked status supported by the contract and explain missing files or checks. Do not fabricate artifacts, run history, time savings, benchmark comparisons, or scores. Save an honest partial result early if execution is interrupted.
 
